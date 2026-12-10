@@ -1,230 +1,1325 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>APS Research &amp; Analytics Lab</title>
-<meta name="claude:search" content="Website for APS Research and Analytics Lab: data analysis, machine learning, dashboards and research support. Editorial lab-notebook design with animated charts, a how-it-works pipeline diagram, a four-week roadmap Gantt chart and interactive before and after results with bar and donut charts. Contact form with WhatsApp and email. Responsive for phone and laptop.">
-<style>
-:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
---bg:#f6f3ec;--fg:#14213d;--mut:#55607a;--card:#fffdf8;--line:rgba(20,33,61,.14);--grid:rgba(20,33,61,.06);--acc:#ff6b35;--acc2:#0f9d8a;--bad:#c9485b}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0e1420;--fg:#eef2fb;--mut:#9aa7c2;--card:#161e2e;--line:rgba(255,255,255,.14);--grid:rgba(255,255,255,.05);--acc:#ff8a5c;--acc2:#38d1ba;--bad:#ff7a8d}}
-:root[data-theme="dark"]{color-scheme:dark;--bg:#0e1420;--fg:#eef2fb;--mut:#9aa7c2;--card:#161e2e;--line:rgba(255,255,255,.14);--grid:rgba(255,255,255,.05);--acc:#ff8a5c;--acc2:#38d1ba;--bad:#ff7a8d}
-*,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:calc(100px + env(safe-area-inset-top,0px))}
-body{margin:0;background:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:36px 36px;color:var(--fg);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:hidden}
-h1,h2,h3,.serif{font-family:"Iowan Old Style","Palatino Linotype",Georgia,serif;letter-spacing:-.02em}
-.switch{position:fixed;top:0;left:0;right:0;z-index:7;display:flex;justify-content:center;padding:calc(7px + env(safe-area-inset-top,0px)) 12px 7px;background:var(--bg);border-bottom:1px solid var(--line)}
-.seg{display:flex;gap:4px;padding:3px;border:1px solid var(--line);border-radius:999px;background:var(--card)}
-.seg a{padding:6px 18px;border-radius:999px;font-size:13px;color:var(--mut);text-decoration:none;white-space:nowrap}
-.seg a:hover{color:var(--fg)}.seg a.on{background:var(--fg);color:var(--bg);font-weight:700}
-#toast{position:fixed;top:calc(58px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);z-index:8;background:var(--card);border:1px solid var(--acc);border-radius:12px;padding:8px 14px;font-size:13px;opacity:0;pointer-events:none;transition:opacity .25s;max-width:92vw;text-align:center}#toast.show{opacity:1}
-header{position:fixed;top:calc(46px + env(safe-area-inset-top,0px));left:0;right:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:10px clamp(16px,4vw,48px);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.logo{font-weight:700}.logo i{font-style:normal;color:var(--acc)}
-nav{display:flex;gap:18px;align-items:center;font-size:14px}nav a{color:var(--mut);text-decoration:none}nav a:hover{color:var(--fg)}
-button,.btn{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--fg);padding:10px 18px;border-radius:10px;text-decoration:none;display:inline-block;transition:transform .2s,border-color .2s}
-button:hover,.btn:hover{transform:translateY(-2px);border-color:var(--acc)}
-.btn.p{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:700}
-section{padding:130px clamp(16px,6vw,96px) 40px;max-width:1200px;margin:0 auto}
-.eyebrow{font:600 12px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--acc2);margin-bottom:10px}
-h2{font-size:clamp(1.8rem,4.5vw,3rem);margin:0 0 8px;line-height:1.1}.sub{color:var(--mut);max-width:56ch;margin:0 0 28px}
-.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:32px;align-items:center;padding-top:150px}
-.hero h1{font-size:clamp(2.3rem,6vw,4.6rem);line-height:1.02;margin:0 0 18px}.hero h1 em{color:var(--acc);font-style:italic}
-.hero p{color:var(--mut);font-size:1.12rem;max-width:48ch}
-.row{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 12px 30px -20px rgba(20,33,61,.35)}
-.card b{display:block;margin:6px 0 4px}.card p{margin:0;color:var(--mut);font-size:.95rem}.i{font-size:1.7rem}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
-.kpis{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}.kpi{font-size:13px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card)}.kpi b{color:var(--acc2)}
-svg{max-width:100%;height:auto;display:block}
-.axis{stroke:var(--line);stroke-width:1}.tx{fill:var(--mut);font:10px system-ui,sans-serif}
-#line{fill:none;stroke:var(--acc);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;transition:stroke-dashoffset 2s ease}
-#area{fill:var(--acc);opacity:0;transition:opacity 1.5s .8s}#area.on{opacity:.12}
-.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:0;counter-reset:s}
-.step{position:relative;text-align:center;padding:0 8px}
-.step .dot{width:64px;height:64px;margin:0 auto 10px;border-radius:50%;background:var(--card);border:2px solid var(--acc2);display:grid;place-items:center;font-size:1.6rem;position:relative;z-index:1}
-.step::before{content:"";position:absolute;top:32px;left:-50%;width:100%;border-top:2px dashed var(--acc2);opacity:.6}
-.step:first-child::before{display:none}.step b{display:block}.step p{margin:2px 0 0;color:var(--mut);font-size:.88rem}
-.gantt{display:grid;grid-template-columns:minmax(110px,190px) repeat(4,1fr);gap:8px 0;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
-.gantt .h{font:600 12px ui-monospace,Menlo,monospace;color:var(--mut);text-align:center;border-left:1px dashed var(--line)}
-.gantt .l{font-size:.92rem}.gantt .l small{display:block;color:var(--mut);font-size:.78rem}
-.gbar{height:22px;border-radius:8px;background:linear-gradient(90deg,var(--acc),var(--acc2));transform:scaleX(0);transform-origin:left;transition:transform 1s cubic-bezier(.2,.8,.2,1)}
-.in .gbar{transform:none}
-.tabs{display:flex;gap:8px;margin-bottom:16px}.tabs button[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
-.res{display:grid;grid-template-columns:1.3fr 1fr;gap:16px}
-.m{margin:14px 0}.m div.t{display:flex;justify-content:space-between;font-size:.92rem}.m .tr{height:14px;border-radius:7px;background:var(--grid);overflow:hidden;margin-top:6px;border:1px solid var(--line)}
-.m .fl{height:100%;width:0;border-radius:7px;background:var(--bad);transition:width .9s cubic-bezier(.2,.8,.2,1),background .5s}.after .m .fl{background:var(--acc2)}
-.donut{width:min(220px,70%);margin:0 auto}.donut circle{fill:none;stroke-width:6;transition:stroke-dasharray .9s,stroke-dashoffset .9s}
-.leg{list-style:none;margin:14px 0 0;padding:0;font-size:.9rem}.leg li{display:flex;gap:8px;align-items:center;margin:4px 0}.leg i{width:12px;height:12px;border-radius:3px;display:inline-block}
-.note{font-size:12px;color:var(--mut);margin-top:10px}
-label{display:block;font-size:13px;color:var(--mut);margin-top:10px}
-input,textarea{width:100%;font:inherit;color:var(--fg);background:transparent;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-top:4px}
-input:focus,textarea:focus{outline:2px solid var(--acc);outline-offset:1px}
-.panel{max-width:560px}
-.plan{display:flex;flex-direction:column;position:relative}.plan .pr{font:700 1.9rem/1.1 "Iowan Old Style",Georgia,serif;margin:8px 0 2px}.plan .tg{font-size:.85rem;color:var(--acc2);font-weight:600}.plan ul{margin:12px 0;padding-left:18px;color:var(--mut);font-size:.92rem;flex:1}.plan .tm{font-size:.82rem;color:var(--mut);margin-bottom:12px}.plan.hotc{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}.plan .rb{position:absolute;top:-11px;right:16px;background:var(--acc);color:#fff;font-size:11px;font-weight:700;padding:3px 10px;border-radius:999px}
-.br{display:grid;grid-template-columns:230px 1fr;gap:10px;align-items:center;margin:12px 0;font-size:.88rem}.bt{position:relative;height:18px;border-radius:9px;background:var(--grid);border:1px solid var(--line)}.bf{position:absolute;top:0;bottom:0;border-radius:9px;background:var(--mut);opacity:.55;transition:left .6s,width .6s}.bf.us{background:var(--acc2);opacity:1}.br small{display:block;color:var(--mut)}@media (max-width:640px){.br{grid-template-columns:1fr;gap:4px}}
-footer{padding:40px clamp(16px,6vw,96px) 60px;color:var(--mut);font-size:14px;max-width:1200px;margin:0 auto}footer a{color:inherit}
-.rv{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}.rv.in{opacity:1;transform:none}
-@media (max-width:820px){.hero,.res{grid-template-columns:1fr}.flow{grid-template-columns:1fr;gap:18px}.step{display:grid;grid-template-columns:64px 1fr;text-align:left;gap:12px;align-items:center}.step .dot{margin:0}.step::before{display:none}nav a{display:none}.seg a{padding:6px 12px;font-size:12px}section{padding-top:120px}.hero{padding-top:140px}}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}.rv{opacity:1;transform:none}.gbar{transform:none}}
-</style>
-</head>
-<body>
-<div class="switch"><div class="seg" role="navigation" aria-label="APS websites"><a id="dl" href="#" target="_blank" rel="noopener">APS Digital Labs ↗</a><a class="on" href="#" aria-current="page">APS Research Labs</a></div></div>
-<div id="toast" role="status"></div>
-<header>
-  <div class="logo">APS<i>◆</i> Research &amp; Analytics Lab</div>
-  <nav><a href="#services">Services</a><a href="#how">How it works</a><a href="#roadmap">Roadmap</a><a href="#results">Results</a><a href="#pricing">Pricing</a><a href="#contact">Contact</a><a href="https://claude.ai/artifact/8M2VgdgDiY3nBha1Z4bK2p" target="_blank" rel="noopener" style="color:var(--acc2);font-weight:600">← APS Digital Labs</a><button id="theme" aria-label="Toggle theme">◐</button></nav>
-</header>
-<main>
-<section class="hero">
-  <div>
-    <div class="eyebrow">Research · Analytics · AI</div>
-    <h1>From messy data to <em>decisions</em> you can trust.</h1>
-    <p>We help students, researchers, startups and businesses analyse data, build models and present results with clear charts and plain-language insights.</p>
-    <div class="row"><a class="btn p" href="#contact">Discuss your project</a><a class="btn" href="#results">See before and after</a></div>
-    <div class="kpis"><span class="kpi"><b>4 weeks</b> typical delivery</span><span class="kpi"><b>3 steps</b> clear process</span><span class="kpi"><b>100%</b> explained results</span></div>
-  </div>
-  <div class="card">
-    <svg viewBox="0 0 400 230" role="img" aria-label="Illustrative trend chart showing model accuracy improving over time">
-      <g class="tx"><text x="6" y="22">Accuracy %</text><text x="6" y="64">90</text><text x="6" y="114">75</text><text x="6" y="164">60</text></g>
-      <line class="axis" x1="34" y1="60" x2="390" y2="60"/><line class="axis" x1="34" y1="110" x2="390" y2="110"/><line class="axis" x1="34" y1="160" x2="390" y2="160"/><line class="axis" x1="34" y1="200" x2="390" y2="200"/>
-      <path id="area"/><path id="line"/>
-      <g class="tx" id="xl"></g>
-    </svg>
-    <div class="note">Illustrative chart: model accuracy improving across project stages.</div>
-  </div>
-</section>
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>APS Research &amp; Analytics Lab</title>
+    <meta
+      name="claude:search"
+      content="Website for APS Research and Analytics Lab: data analysis, machine learning, dashboards and research support. Editorial lab-notebook design with animated charts, a how-it-works pipeline diagram, a four-week roadmap Gantt chart and interactive before and after results with bar and donut charts. Contact form with WhatsApp and email. Responsive for phone and laptop."
+    />
+    <style>
+      :root {
+        box-sizing: border-box;
+        padding-top: env(safe-area-inset-top, 0px);
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+        --bg: #f6f3ec;
+        --fg: #14213d;
+        --mut: #55607a;
+        --card: #fffdf8;
+        --line: rgba(20, 33, 61, 0.14);
+        --grid: rgba(20, 33, 61, 0.06);
+        --acc: #ff6b35;
+        --acc2: #0f9d8a;
+        --bad: #c9485b;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) {
+          color-scheme: dark;
+          --bg: #0e1420;
+          --fg: #eef2fb;
+          --mut: #9aa7c2;
+          --card: #161e2e;
+          --line: rgba(255, 255, 255, 0.14);
+          --grid: rgba(255, 255, 255, 0.05);
+          --acc: #ff8a5c;
+          --acc2: #38d1ba;
+          --bad: #ff7a8d;
+        }
+      }
+      :root[data-theme="dark"] {
+        color-scheme: dark;
+        --bg: #0e1420;
+        --fg: #eef2fb;
+        --mut: #9aa7c2;
+        --card: #161e2e;
+        --line: rgba(255, 255, 255, 0.14);
+        --grid: rgba(255, 255, 255, 0.05);
+        --acc: #ff8a5c;
+        --acc2: #38d1ba;
+        --bad: #ff7a8d;
+      }
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: calc(100px + env(safe-area-inset-top, 0px));
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        background-image:
+          linear-gradient(var(--grid) 1px, transparent 1px),
+          linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+        background-size: 36px 36px;
+        color: var(--fg);
+        font:
+          16px/1.6 system-ui,
+          -apple-system,
+          "Segoe UI",
+          sans-serif;
+        overflow-x: hidden;
+      }
+      h1,
+      h2,
+      h3,
+      .serif {
+        font-family: "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+        letter-spacing: -0.02em;
+      }
+      .switch {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 7;
+        display: flex;
+        justify-content: center;
+        padding: calc(7px + env(safe-area-inset-top, 0px)) 12px 7px;
+        background: var(--bg);
+        border-bottom: 1px solid var(--line);
+      }
+      .seg {
+        display: flex;
+        gap: 4px;
+        padding: 3px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: var(--card);
+      }
+      .seg a {
+        padding: 6px 18px;
+        border-radius: 999px;
+        font-size: 13px;
+        color: var(--mut);
+        text-decoration: none;
+        white-space: nowrap;
+      }
+      .seg a:hover {
+        color: var(--fg);
+      }
+      .seg a.on {
+        background: var(--fg);
+        color: var(--bg);
+        font-weight: 700;
+      }
+      #toast {
+        position: fixed;
+        top: calc(58px + env(safe-area-inset-top, 0px));
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 8;
+        background: var(--card);
+        border: 1px solid var(--acc);
+        border-radius: 12px;
+        padding: 8px 14px;
+        font-size: 13px;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.25s;
+        max-width: 92vw;
+        text-align: center;
+      }
+      #toast.show {
+        opacity: 1;
+      }
+      header {
+        position: fixed;
+        top: calc(46px + env(safe-area-inset-top, 0px));
+        left: 0;
+        right: 0;
+        z-index: 5;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 10px clamp(16px, 4vw, 48px);
+        background: color-mix(in srgb, var(--bg) 88%, transparent);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--line);
+      }
+      .logo {
+        font-weight: 700;
+      }
+      .logo i {
+        font-style: normal;
+        color: var(--acc);
+      }
+      nav {
+        display: flex;
+        gap: 18px;
+        align-items: center;
+        font-size: 14px;
+      }
+      nav a {
+        color: var(--mut);
+        text-decoration: none;
+      }
+      nav a:hover {
+        color: var(--fg);
+      }
+      button,
+      .btn {
+        font: inherit;
+        cursor: pointer;
+        border: 1px solid var(--line);
+        background: var(--card);
+        color: var(--fg);
+        padding: 10px 18px;
+        border-radius: 10px;
+        text-decoration: none;
+        display: inline-block;
+        transition:
+          transform 0.2s,
+          border-color 0.2s;
+      }
+      button:hover,
+      .btn:hover {
+        transform: translateY(-2px);
+        border-color: var(--acc);
+      }
+      .btn.p {
+        background: var(--acc);
+        border-color: var(--acc);
+        color: #fff;
+        font-weight: 700;
+      }
+      section {
+        padding: 130px clamp(16px, 6vw, 96px) 40px;
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+      .eyebrow {
+        font:
+          600 12px/1 ui-monospace,
+          Menlo,
+          Consolas,
+          monospace;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--acc2);
+        margin-bottom: 10px;
+      }
+      h2 {
+        font-size: clamp(1.8rem, 4.5vw, 3rem);
+        margin: 0 0 8px;
+        line-height: 1.1;
+      }
+      .sub {
+        color: var(--mut);
+        max-width: 56ch;
+        margin: 0 0 28px;
+      }
+      .hero {
+        display: grid;
+        grid-template-columns: 1.1fr 1fr;
+        gap: 32px;
+        align-items: center;
+        padding-top: 150px;
+      }
+      .hero h1 {
+        font-size: clamp(2.3rem, 6vw, 4.6rem);
+        line-height: 1.02;
+        margin: 0 0 18px;
+      }
+      .hero h1 em {
+        color: var(--acc);
+        font-style: italic;
+      }
+      .hero p {
+        color: var(--mut);
+        font-size: 1.12rem;
+        max-width: 48ch;
+      }
+      .row {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-top: 22px;
+      }
+      .card {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 20px;
+        box-shadow: 0 12px 30px -20px rgba(20, 33, 61, 0.35);
+      }
+      .card b {
+        display: block;
+        margin: 6px 0 4px;
+      }
+      .card p {
+        margin: 0;
+        color: var(--mut);
+        font-size: 0.95rem;
+      }
+      .i {
+        font-size: 1.7rem;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+        gap: 16px;
+      }
+      .kpis {
+        display: flex;
+        gap: 10px;
+        margin-top: 14px;
+        flex-wrap: wrap;
+      }
+      .kpi {
+        font-size: 13px;
+        padding: 6px 12px;
+        border-radius: 999px;
+        border: 1px solid var(--line);
+        background: var(--card);
+      }
+      .kpi b {
+        color: var(--acc2);
+      }
+      svg {
+        max-width: 100%;
+        height: auto;
+        display: block;
+      }
+      .axis {
+        stroke: var(--line);
+        stroke-width: 1;
+      }
+      .tx {
+        fill: var(--mut);
+        font:
+          10px system-ui,
+          sans-serif;
+      }
+      #line {
+        fill: none;
+        stroke: var(--acc);
+        stroke-width: 3;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        transition: stroke-dashoffset 2s ease;
+      }
+      #area {
+        fill: var(--acc);
+        opacity: 0;
+        transition: opacity 1.5s 0.8s;
+      }
+      #area.on {
+        opacity: 0.12;
+      }
+      .flow {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 0;
+        counter-reset: s;
+      }
+      .step {
+        position: relative;
+        text-align: center;
+        padding: 0 8px;
+      }
+      .step .dot {
+        width: 64px;
+        height: 64px;
+        margin: 0 auto 10px;
+        border-radius: 50%;
+        background: var(--card);
+        border: 2px solid var(--acc2);
+        display: grid;
+        place-items: center;
+        font-size: 1.6rem;
+        position: relative;
+        z-index: 1;
+      }
+      .step::before {
+        content: "";
+        position: absolute;
+        top: 32px;
+        left: -50%;
+        width: 100%;
+        border-top: 2px dashed var(--acc2);
+        opacity: 0.6;
+      }
+      .step:first-child::before {
+        display: none;
+      }
+      .step b {
+        display: block;
+      }
+      .step p {
+        margin: 2px 0 0;
+        color: var(--mut);
+        font-size: 0.88rem;
+      }
+      .gantt {
+        display: grid;
+        grid-template-columns: minmax(110px, 190px) repeat(4, 1fr);
+        gap: 8px 0;
+        align-items: center;
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 18px;
+      }
+      .gantt .h {
+        font:
+          600 12px ui-monospace,
+          Menlo,
+          monospace;
+        color: var(--mut);
+        text-align: center;
+        border-left: 1px dashed var(--line);
+      }
+      .gantt .l {
+        font-size: 0.92rem;
+      }
+      .gantt .l small {
+        display: block;
+        color: var(--mut);
+        font-size: 0.78rem;
+      }
+      .gbar {
+        height: 22px;
+        border-radius: 8px;
+        background: linear-gradient(90deg, var(--acc), var(--acc2));
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform 1s cubic-bezier(0.2, 0.8, 0.2, 1);
+      }
+      .in .gbar {
+        transform: none;
+      }
+      .tabs {
+        display: flex;
+        gap: 8px;
+        margin-bottom: 16px;
+      }
+      .tabs button[aria-pressed="true"] {
+        background: var(--fg);
+        color: var(--bg);
+        border-color: var(--fg);
+      }
+      .res {
+        display: grid;
+        grid-template-columns: 1.3fr 1fr;
+        gap: 16px;
+      }
+      .m {
+        margin: 14px 0;
+      }
+      .m div.t {
+        display: flex;
+        justify-content: space-between;
+        font-size: 0.92rem;
+      }
+      .m .tr {
+        height: 14px;
+        border-radius: 7px;
+        background: var(--grid);
+        overflow: hidden;
+        margin-top: 6px;
+        border: 1px solid var(--line);
+      }
+      .m .fl {
+        height: 100%;
+        width: 0;
+        border-radius: 7px;
+        background: var(--bad);
+        transition:
+          width 0.9s cubic-bezier(0.2, 0.8, 0.2, 1),
+          background 0.5s;
+      }
+      .after .m .fl {
+        background: var(--acc2);
+      }
+      .donut {
+        width: min(220px, 70%);
+        margin: 0 auto;
+      }
+      .donut circle {
+        fill: none;
+        stroke-width: 6;
+        transition:
+          stroke-dasharray 0.9s,
+          stroke-dashoffset 0.9s;
+      }
+      .leg {
+        list-style: none;
+        margin: 14px 0 0;
+        padding: 0;
+        font-size: 0.9rem;
+      }
+      .leg li {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        margin: 4px 0;
+      }
+      .leg i {
+        width: 12px;
+        height: 12px;
+        border-radius: 3px;
+        display: inline-block;
+      }
+      .note {
+        font-size: 12px;
+        color: var(--mut);
+        margin-top: 10px;
+      }
+      label {
+        display: block;
+        font-size: 13px;
+        color: var(--mut);
+        margin-top: 10px;
+      }
+      input,
+      textarea {
+        width: 100%;
+        font: inherit;
+        color: var(--fg);
+        background: transparent;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 10px 12px;
+        margin-top: 4px;
+      }
+      input:focus,
+      textarea:focus {
+        outline: 2px solid var(--acc);
+        outline-offset: 1px;
+      }
+      .panel {
+        max-width: 560px;
+      }
+      .plan {
+        display: flex;
+        flex-direction: column;
+        position: relative;
+      }
+      .plan .pr {
+        font:
+          700 1.9rem/1.1 "Iowan Old Style",
+          Georgia,
+          serif;
+        margin: 8px 0 2px;
+      }
+      .plan .tg {
+        font-size: 0.85rem;
+        color: var(--acc2);
+        font-weight: 600;
+      }
+      .plan ul {
+        margin: 12px 0;
+        padding-left: 18px;
+        color: var(--mut);
+        font-size: 0.92rem;
+        flex: 1;
+      }
+      .plan .tm {
+        font-size: 0.82rem;
+        color: var(--mut);
+        margin-bottom: 12px;
+      }
+      .plan.hotc {
+        border-color: var(--acc);
+        box-shadow: 0 0 0 1px var(--acc);
+      }
+      .plan .rb {
+        position: absolute;
+        top: -11px;
+        right: 16px;
+        background: var(--acc);
+        color: #fff;
+        font-size: 11px;
+        font-weight: 700;
+        padding: 3px 10px;
+        border-radius: 999px;
+      }
+      .br {
+        display: grid;
+        grid-template-columns: 230px 1fr;
+        gap: 10px;
+        align-items: center;
+        margin: 12px 0;
+        font-size: 0.88rem;
+      }
+      .bt {
+        position: relative;
+        height: 18px;
+        border-radius: 9px;
+        background: var(--grid);
+        border: 1px solid var(--line);
+      }
+      .bf {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        border-radius: 9px;
+        background: var(--mut);
+        opacity: 0.55;
+        transition:
+          left 0.6s,
+          width 0.6s;
+      }
+      .bf.us {
+        background: var(--acc2);
+        opacity: 1;
+      }
+      .br small {
+        display: block;
+        color: var(--mut);
+      }
+      @media (max-width: 640px) {
+        .br {
+          grid-template-columns: 1fr;
+          gap: 4px;
+        }
+      }
+      footer {
+        padding: 40px clamp(16px, 6vw, 96px) 60px;
+        color: var(--mut);
+        font-size: 14px;
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+      footer a {
+        color: inherit;
+      }
+      .rv {
+        opacity: 0;
+        transform: translateY(24px);
+        transition:
+          opacity 0.7s,
+          transform 0.7s;
+      }
+      .rv.in {
+        opacity: 1;
+        transform: none;
+      }
+      @media (max-width: 820px) {
+        .hero,
+        .res {
+          grid-template-columns: 1fr;
+        }
+        .flow {
+          grid-template-columns: 1fr;
+          gap: 18px;
+        }
+        .step {
+          display: grid;
+          grid-template-columns: 64px 1fr;
+          text-align: left;
+          gap: 12px;
+          align-items: center;
+        }
+        .step .dot {
+          margin: 0;
+        }
+        .step::before {
+          display: none;
+        }
+        nav a {
+          display: none;
+        }
+        .seg a {
+          padding: 6px 12px;
+          font-size: 12px;
+        }
+        section {
+          padding-top: 120px;
+        }
+        .hero {
+          padding-top: 140px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        * {
+          transition: none !important;
+        }
+        .rv {
+          opacity: 1;
+          transform: none;
+        }
+        .gbar {
+          transform: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="switch">
+      <div class="seg" role="navigation" aria-label="APS websites">
+        <!-- <a
+          id=""
+          href="#"
+          >APS Digital Labs</a
+        > -->
+        <a
+          class="on"
+          id="dl"
+          href="#"
+          >APS Research Labs</a
+        >
+      </div>
+    </div>
+    <div id="toast" role="status"></div>
+    <header>
+      <div class="logo">APS<i>◆</i> Research &amp; Analytics Lab</div>
+      <nav>
+        <a href="#services">Services</a><a href="#how">How it works</a
+        ><a href="#roadmap">Roadmap</a><a href="#results">Results</a
+        ><a href="#pricing">Pricing</a><a href="#contact">Contact</a
+        ><a
+          class="research-link"
+          href="https://adhirajpratapsingh.in/"
+          style="color: var(--acc2); font-weight: 600"
+          >APS Digital Labs →</a
+        ><button id="theme" aria-label="Toggle theme">◐</button>
+      </nav>
+    </header>
+    <main>
+      <section class="hero">
+        <div>
+          <div class="eyebrow">Research · Analytics · AI</div>
+          <h1>From messy data to <em>decisions</em> you can trust.</h1>
+          <p>
+            We help students, researchers, startups and businesses analyse data,
+            build models and present results with clear charts and
+            plain-language insights.
+          </p>
+          <div class="row">
+            <a class="btn p" href="#contact">Discuss your project</a
+            ><a class="btn" href="#results">See before and after</a>
+          </div>
+          <div class="kpis">
+            <span class="kpi"><b>4 weeks</b> typical delivery</span
+            ><span class="kpi"><b>3 steps</b> clear process</span
+            ><span class="kpi"><b>100%</b> explained results</span>
+          </div>
+        </div>
+        <div class="card">
+          <svg
+            viewBox="0 0 400 230"
+            role="img"
+            aria-label="Illustrative trend chart showing model accuracy improving over time"
+          >
+            <g class="tx">
+              <text x="6" y="22">Accuracy %</text>
+              <text x="6" y="64">90</text>
+              <text x="6" y="114">75</text>
+              <text x="6" y="164">60</text>
+            </g>
+            <line class="axis" x1="34" y1="60" x2="390" y2="60" />
+            <line class="axis" x1="34" y1="110" x2="390" y2="110" />
+            <line class="axis" x1="34" y1="160" x2="390" y2="160" />
+            <line class="axis" x1="34" y1="200" x2="390" y2="200" />
+            <path id="area" />
+            <path id="line" />
+            <g class="tx" id="xl"></g>
+          </svg>
+          <div class="note">
+            Illustrative chart: model accuracy improving across project stages.
+          </div>
+        </div>
+      </section>
 
-<section id="services" class="rv">
-  <div class="eyebrow">Services</div><h2>What we do</h2>
-  <p class="sub">Practical analytics and research help, explained in plain language and delivered on time.</p>
-  <div class="grid">
-    <div class="card"><span class="i">📈</span><b>Data analysis and statistics</b><p>Cleaning, exploration, hypothesis testing and clear reports.</p></div>
-    <div class="card"><span class="i">🧠</span><b>Machine learning and AI</b><p>Prediction, classification and clustering, explained step by step.</p></div>
-    <div class="card"><span class="i">📊</span><b>Dashboards and BI</b><p>Interactive Power BI, Excel and web dashboards people use.</p></div>
-    <div class="card"><span class="i">📚</span><b>Research support</b><p>Study design, literature review, methodology and write-up guidance.</p></div>
-  </div>
-</section>
+      <section id="services" class="rv">
+        <div class="eyebrow">Services</div>
+        <h2>What we do</h2>
+        <p class="sub">
+          Practical analytics and research help, explained in plain language and
+          delivered on time.
+        </p>
+        <div class="grid">
+          <div class="card">
+            <span class="i">📈</span><b>Data analysis and statistics</b>
+            <p>Cleaning, exploration, hypothesis testing and clear reports.</p>
+          </div>
+          <div class="card">
+            <span class="i">🧠</span><b>Machine learning and AI</b>
+            <p>
+              Prediction, classification and clustering, explained step by step.
+            </p>
+          </div>
+          <div class="card">
+            <span class="i">📊</span><b>Dashboards and BI</b>
+            <p>Interactive Power BI, Excel and web dashboards people use.</p>
+          </div>
+          <div class="card">
+            <span class="i">📚</span><b>Research support</b>
+            <p>
+              Study design, literature review, methodology and write-up
+              guidance.
+            </p>
+          </div>
+        </div>
+      </section>
 
-<section id="how" class="rv">
-  <div class="eyebrow">How it works</div><h2>From raw data to report</h2>
-  <p class="sub">Every project follows the same five-stage pipeline, so you always know what comes next.</p>
-  <div class="flow">
-    <div class="step"><div class="dot">🗂️</div><div><b>1. Collect</b><p>Share files, sources and your question.</p></div></div>
-    <div class="step"><div class="dot">🧹</div><div><b>2. Clean</b><p>Fix gaps, duplicates and outliers.</p></div></div>
-    <div class="step"><div class="dot">🔎</div><div><b>3. Explore</b><p>Find patterns with statistics and visuals.</p></div></div>
-    <div class="step"><div class="dot">🤖</div><div><b>4. Model</b><p>Build and validate predictive models.</p></div></div>
-    <div class="step"><div class="dot">📑</div><div><b>5. Report</b><p>Charts, findings and a walkthrough.</p></div></div>
-  </div>
-</section>
+      <section id="how" class="rv">
+        <div class="eyebrow">How it works</div>
+        <h2>From raw data to report</h2>
+        <p class="sub">
+          Every project follows the same five-stage pipeline, so you always know
+          what comes next.
+        </p>
+        <div class="flow">
+          <div class="step">
+            <div class="dot">🗂️</div>
+            <div>
+              <b>1. Collect</b>
+              <p>Share files, sources and your question.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="dot">🧹</div>
+            <div>
+              <b>2. Clean</b>
+              <p>Fix gaps, duplicates and outliers.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="dot">🔎</div>
+            <div>
+              <b>3. Explore</b>
+              <p>Find patterns with statistics and visuals.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="dot">🤖</div>
+            <div>
+              <b>4. Model</b>
+              <p>Build and validate predictive models.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="dot">📑</div>
+            <div>
+              <b>5. Report</b>
+              <p>Charts, findings and a walkthrough.</p>
+            </div>
+          </div>
+        </div>
+      </section>
 
-<section id="roadmap" class="rv">
-  <div class="eyebrow">Roadmap</div><h2>A four-week project plan</h2>
-  <p class="sub">A typical timeline. Smaller projects move faster, larger ones are scoped together.</p>
-  <div class="gantt" id="gantt">
-    <div></div><div class="h">Week 1</div><div class="h">Week 2</div><div class="h">Week 3</div><div class="h">Week 4</div>
-    <div class="l">Discovery<small>Goals and data access</small></div><div style="grid-column:2/span 1"><div class="gbar"></div></div><div style="grid-column:span 3"></div>
-    <div class="l">Cleaning<small>Quality checks</small></div><div style="grid-column:2/span 2"><div class="gbar"></div></div><div style="grid-column:span 2"></div>
-    <div class="l">Analysis and models<small>Testing and validation</small></div><div style="grid-column:3/span 2"><div class="gbar"></div></div><div style="grid-column:span 1"></div>
-    <div class="l">Visualisation<small>Dashboards and charts</small></div><div style="grid-column:4/span 1"><div class="gbar"></div></div><div></div>
-    <div class="l">Delivery<small>Report and handover</small></div><div style="grid-column:5/span 1"><div class="gbar"></div></div>
-  </div>
-</section>
+      <section id="roadmap" class="rv">
+        <div class="eyebrow">Roadmap</div>
+        <h2>A four-week project plan</h2>
+        <p class="sub">
+          A typical timeline. Smaller projects move faster, larger ones are
+          scoped together.
+        </p>
+        <div class="gantt" id="gantt">
+          <div></div>
+          <div class="h">Week 1</div>
+          <div class="h">Week 2</div>
+          <div class="h">Week 3</div>
+          <div class="h">Week 4</div>
+          <div class="l">Discovery<small>Goals and data access</small></div>
+          <div style="grid-column: 2 / span 1"><div class="gbar"></div></div>
+          <div style="grid-column: span 3"></div>
+          <div class="l">Cleaning<small>Quality checks</small></div>
+          <div style="grid-column: 2 / span 2"><div class="gbar"></div></div>
+          <div style="grid-column: span 2"></div>
+          <div class="l">
+            Analysis and models<small>Testing and validation</small>
+          </div>
+          <div style="grid-column: 3 / span 2"><div class="gbar"></div></div>
+          <div style="grid-column: span 1"></div>
+          <div class="l">Visualisation<small>Dashboards and charts</small></div>
+          <div style="grid-column: 4 / span 1"><div class="gbar"></div></div>
+          <div></div>
+          <div class="l">Delivery<small>Report and handover</small></div>
+          <div style="grid-column: 5 / span 1"><div class="gbar"></div></div>
+        </div>
+      </section>
 
-<section id="results" class="rv">
-  <div class="eyebrow">Results</div><h2>Before and after</h2>
-  <p class="sub">Switch the view to compare a typical project before and after working with the lab.</p>
-  <div class="tabs" id="tabs"><button data-s="before" aria-pressed="true">Before</button><button data-s="after" aria-pressed="false">After</button></div>
-  <div class="res" id="res">
-    <div class="card" id="bars"></div>
-    <div class="card"><b>Where project time goes</b><svg class="donut" viewBox="0 0 42 42" role="img" aria-label="Donut chart of time split"><circle cx="21" cy="21" r="15.9155" style="stroke:var(--grid)"/><circle id="d0" cx="21" cy="21" r="15.9155" stroke="var(--bad)"/><circle id="d1" cx="21" cy="21" r="15.9155" stroke="var(--acc)"/><circle id="d2" cx="21" cy="21" r="15.9155" stroke="var(--acc2)"/></svg><ul class="leg" id="leg"></ul></div>
-  </div>
-  <div class="note">Illustrative figures for a typical project, shown to explain the approach. Actual results vary with data and scope.</div>
-</section>
+      <section id="results" class="rv">
+        <div class="eyebrow">Results</div>
+        <h2>Before and after</h2>
+        <p class="sub">
+          Switch the view to compare a typical project before and after working
+          with the lab.
+        </p>
+        <div class="tabs" id="tabs">
+          <button data-s="before" aria-pressed="true">Before</button
+          ><button data-s="after" aria-pressed="false">After</button>
+        </div>
+        <div class="res" id="res">
+          <div class="card" id="bars"></div>
+          <div class="card">
+            <b>Where project time goes</b
+            ><svg
+              class="donut"
+              viewBox="0 0 42 42"
+              role="img"
+              aria-label="Donut chart of time split"
+            >
+              <circle cx="21" cy="21" r="15.9155" style="stroke: var(--grid)" />
+              <circle id="d0" cx="21" cy="21" r="15.9155" stroke="var(--bad)" />
+              <circle id="d1" cx="21" cy="21" r="15.9155" stroke="var(--acc)" />
+              <circle
+                id="d2"
+                cx="21"
+                cy="21"
+                r="15.9155"
+                stroke="var(--acc2)"
+              />
+            </svg>
+            <ul class="leg" id="leg"></ul>
+          </div>
+        </div>
+        <div class="note">
+          Illustrative figures for a typical project, shown to explain the
+          approach. Actual results vary with data and scope.
+        </div>
+      </section>
 
-<section id="pricing" class="rv">
-  <div class="eyebrow">Pricing</div><h2>Transparent, market-aligned pricing</h2>
-  <p class="sub">Fixed-scope packages priced for your market. Choose your region to see local pricing, or switch at any time.</p>
-  <div class="tabs" id="cur"><button data-c="INR" aria-pressed="false">₹ India</button><button data-c="USD" aria-pressed="false">$ United States</button></div>
-  <div class="grid" id="plans"></div>
-  <div class="card" style="margin-top:18px"><b>How our rates compare</b><div id="bm"></div><div class="note" id="pnote"></div></div>
-</section>
+      <section id="pricing" class="rv">
+        <div class="eyebrow">Pricing</div>
+        <h2>Transparent, market-aligned pricing</h2>
+        <p class="sub">
+          Fixed-scope packages priced for your market. Choose your region to see
+          local pricing, or switch at any time.
+        </p>
+        <div class="tabs" id="cur">
+          <button data-c="INR" aria-pressed="false">₹ India</button
+          ><button data-c="USD" aria-pressed="false">$ United States</button>
+        </div>
+        <div class="grid" id="plans"></div>
+        <div class="card" style="margin-top: 18px">
+          <b>How our rates compare</b>
+          <div id="bm"></div>
+          <div class="note" id="pnote"></div>
+        </div>
+      </section>
 
-<section id="contact" class="rv">
-  <div class="eyebrow">Contact</div><h2>Research or analytics project?</h2>
-  <p class="sub">Fill in the details, then send them to us on WhatsApp or by email.</p>
-  <div class="card panel">
-    <form id="cf">
-      <label for="cn">Your name</label><input id="cn" autocomplete="name">
-      <label for="ce">Work email</label><input id="ce" type="email" autocomplete="email">
-      <label for="cm">About your requirements</label><textarea id="cm" rows="4"></textarea>
-      <div class="row"><a class="btn p" id="wa" href="https://wa.me/919696678829" target="_blank" rel="noopener">Send on WhatsApp</a><a class="btn" id="em" href="mailto:connect@adhirajpratapsingh.in">Send by email</a></div>
-    </form>
-  </div>
-</section>
-</main>
-<footer><a href="https://claude.ai/artifact/8M2VgdgDiY3nBha1Z4bK2p" target="_blank" rel="noopener">← Back to APS Digital Labs</a> · © 2026 APS Research &amp; Analytics Lab · <a href="mailto:connect@adhirajpratapsingh.in">connect@adhirajpratapsingh.in</a> · <a href="https://wa.me/919696678829" target="_blank" rel="noopener">WhatsApp +91 96966 78829</a></footer>
+      <section id="contact" class="rv">
+        <div class="eyebrow">Contact</div>
+        <h2>Research or analytics project?</h2>
+        <p class="sub">
+          Fill in the details, then send them to us on WhatsApp or by email.
+        </p>
+        <div class="card panel">
+          <form id="cf">
+            <label for="cn">Your name</label
+            ><input id="cn" autocomplete="name" />
+            <label for="ce">Work email</label
+            ><input id="ce" type="email" autocomplete="email" />
+            <label for="cm">About your requirements</label
+            ><textarea id="cm" rows="4"></textarea>
+            <div class="row">
+              <a
+                class="btn p"
+                id="wa"
+                href="https://wa.me/919696678829"
+                target="_blank"
+                rel="noopener"
+                >Send on WhatsApp</a
+              ><a
+                class="btn"
+                id="em"
+                href="mailto:connect@adhirajpratapsingh.in"
+                >Send by email</a
+              >
+            </div>
+          </form>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <a
+        href="https://adhirajpratapsingh.in/"
+        >← Back to APS Digital Labs</a
+      >
+      · © 2026 APS Research &amp; Analytics Lab ·
+      <a href="mailto:connect@adhirajpratapsingh.in"
+        >connect@adhirajpratapsingh.in</a
+      >
+      ·
+      <a href="https://wa.me/919696678829" target="_blank" rel="noopener"
+        >WhatsApp +91 96966 78829</a
+      >
+    </footer>
 
-<script>
-(function(){
-var $=function(i){return document.getElementById(i);};
-var DIGITAL_URL='https://claude.ai/artifact/8M2VgdgDiY3nBha1Z4bK2p',dl=$('dl'),ts=$('toast'),tm;
-if(DIGITAL_URL)dl.href=DIGITAL_URL;
-dl.addEventListener('click',function(e){if(DIGITAL_URL)return;e.preventDefault();ts.textContent='APS Digital Labs link coming soon.';ts.classList.add('show');clearTimeout(tm);tm=setTimeout(function(){ts.classList.remove('show');},2600);});
-document.querySelector('.seg a.on').addEventListener('click',function(e){e.preventDefault();scrollTo({top:0});});
-var root=document.documentElement;
-$('theme').onclick=function(){var d=root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;root.dataset.theme=d?'light':'dark';};
-/* contact */
-var f=$('cf'),wa=$('wa'),em=$('em');
-function up(){var n=$('cn').value.trim()||'a visitor',e=$('ce').value.trim(),m=$('cm').value.trim(),t='Hi APS Research & Analytics Lab, I am '+n+(e?' ('+e+')':'')+'. '+m;
-wa.href='https://wa.me/919696678829?text='+encodeURIComponent(t);
-em.href='mailto:connect@adhirajpratapsingh.in?subject='+encodeURIComponent('Project enquiry from '+n)+'&body='+encodeURIComponent(t);}
-f.addEventListener('input',up);f.addEventListener('submit',function(x){x.preventDefault();});up();
-/* hero chart */
-var data=[58,63,66,72,78,83,89],stg=['Raw','Clean','Explore','Features','Model','Tune','Final'],P=[];
-data.forEach(function(v,i){P.push([40+i*58,160-(v-60)*(100/30)]);});
-var d='M'+P.map(function(p){return p[0].toFixed(0)+' '+p[1].toFixed(0);}).join(' L');
-var ln=$('line'),ar=$('area');ln.setAttribute('d',d);ar.setAttribute('d',d+' L'+P[P.length-1][0]+' 200 L'+P[0][0]+' 200Z');
-var xl='';P.forEach(function(p,i){xl+='<text x="'+(p[0]-14)+'" y="218">'+stg[i]+'</text>';});$('xl').innerHTML=xl;
-var L=ln.getTotalLength();ln.style.strokeDasharray=L;ln.style.strokeDashoffset=L;
-setTimeout(function(){ln.style.strokeDashoffset=0;ar.classList.add('on');},300);
-/* results */
-var M=[['Manual effort',85,25,'%'],['Data errors',22,3,'%'],['Model accuracy',61,89,'%'],['Decision speed score',30,80,'/100']];
-var bars=$('bars');bars.innerHTML='<b>Key metrics</b>'+M.map(function(m,i){return '<div class="m"><div class="t"><span>'+m[0]+'</span><strong id="v'+i+'"></strong></div><div class="tr"><div class="fl" id="f'+i+'"></div></div></div>';}).join('');
-var T={before:[60,25,15],after:[20,50,30]},names=['Cleaning data','Analysis','Reporting'],cols=['var(--bad)','var(--acc)','var(--acc2)'];
-$('leg').innerHTML=names.map(function(n,i){return '<li><i style="background:'+cols[i]+'"></i><span>'+n+'</span><strong id="p'+i+'" style="margin-left:auto"></strong></li>';}).join('');
-function show(s){var a=s==='after';bars.classList.toggle('after',a);
-  M.forEach(function(m,i){var v=a?m[2]:m[1];$('f'+i).style.width=v+'%';$('v'+i).textContent=v+m[3];});
-  var c=0;T[s].forEach(function(v,i){var e=$('d'+i);e.style.strokeDasharray=v+' '+(100-v);e.style.strokeDashoffset=25-c;c+=v;$('p'+i).textContent=v+'%';});
-  document.querySelectorAll('#tabs button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.s===s);});}
-$('tabs').addEventListener('click',function(e){if(e.target.dataset.s)show(e.target.dataset.s);});
-show('before');
-/* pricing */
-var PL=[{n:'Starter',g:'Quick analysis',I:'₹5,999',U:'$299',t:'5 to 7 days',f:['One dataset cleaned and analysed','Summary report with charts','1 round of revisions']},
-{n:'Standard',g:'Dashboard or ML model',I:'₹34,999',U:'$1,800',t:'2 to 3 weeks',hot:1,f:['Data cleaning and exploration','Interactive dashboard or one ML model','Methodology note and walkthrough call','2 rounds of revisions']},
-{n:'Pro',g:'End-to-end project',I:'₹89,999',U:'$5,500',t:'About 4 weeks',f:['Full pipeline: collect to report','Multiple models or dashboards','Research-grade report and visuals','Handover session and 3 revisions']},
-{n:'Ongoing',g:'Hourly or retainer',I:'₹1,200/hr',U:'$55/hr',t:'Flexible',f:['Pay-as-you-go consulting','Priority turnaround','Monthly retainer from ']}];
-var BM={INR:{max:4500,u:'₹',r:[['India freelance, domestic clients',500,2800],['India freelance, international clients',1500,4500],['APS Lab hourly rate',1200,1200,1]],n:'Prices exclude GST as applicable. Proposed terms: 50% advance, balance on delivery.'},
- USD:{max:300,u:'$',r:[['US freelance, mid-level',92,145],['US agency, mid-level',180,295],['India-based freelance, international clients',18,54],['APS Lab hourly rate',55,55,1]],n:'Prices exclude applicable taxes. Proposed terms: 50% advance, balance on delivery.'}};
-var tz='',lg='',cur='USD';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'';lg=(navigator.languages||[navigator.language||'']).join(',');}catch(e){}
-if(/^Asia\/(Kolkata|Calcutta)$/.test(tz)||/-IN\b/i.test(lg))cur='INR';
-function fmt(u,v){return u+v.toLocaleString('en-US');}
-function price(c){var k=c==='INR'?'I':'U',bm=BM[c];
-  $('plans').innerHTML=PL.map(function(p){var f=p.f.slice();if(p.n==='Ongoing')f[2]+=(c==='INR'?'₹44,999/mo':'$2,200/mo');
-    return '<div class="card plan'+(p.hot?' hotc':'')+'">'+(p.hot?'<span class="rb">Most popular</span>':'')+'<b>'+p.n+'</b><div class="tg">'+p.g+'</div><div class="pr">'+p[k]+'</div><div class="tm">'+p.t+'</div><ul>'+f.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul><button class="btn'+(p.hot?' p':'')+'" data-p="'+p.n+'" data-v="'+p[k]+'">Choose '+p.n+'</button></div>';}).join('');
-  $('bm').innerHTML=bm.r.map(function(r){var l=r[1]/bm.max*100,w=Math.max((r[2]-r[1])/bm.max*100,2.5);
-    return '<div class="br"><div>'+r[0]+'<small>'+(r[1]===r[2]?fmt(bm.u,r[1])+' per hour':fmt(bm.u,r[1])+' to '+fmt(bm.u,r[2])+' per hour')+'</small></div><div class="bt"><div class="bf'+(r[3]?' us':'')+'" style="left:'+l+'%;width:'+w+'%"></div></div></div>';}).join('');
-  $('pnote').textContent='Benchmarked against 2026 freelance and agency rate surveys for data analysts; actual rates vary with experience and scope. '+bm.n;
-  document.querySelectorAll('#cur button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.c===c);});}
-$('cur').addEventListener('click',function(e){if(e.target.dataset.c){cur=e.target.dataset.c;price(cur);}});
-$('plans').addEventListener('click',function(e){var b=e.target.closest('button[data-p]');if(!b)return;$('cm').value='I am interested in the '+b.dataset.p+' plan ('+b.dataset.v+'). ';up();$('contact').scrollIntoView({behavior:'smooth'});$('cm').focus({preventScroll:true});});
-price(cur);
-/* reveal */
-var els=document.querySelectorAll('.rv,#gantt');
-if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in');});}
-else{var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);if(x.target.id==='results')setTimeout(function(){show('after');},900);}});},{threshold:.2});els.forEach(function(e){io.observe(e);});}
-})();
-</script>
-</body>
+    <script>
+      (function () {
+        var $ = function (i) {
+          return document.getElementById(i);
+        };
+        var DIGITAL_URL = "https://adhirajpratapsingh.in/",
+          dl = $("dl"),
+          ts = $("toast"),
+          tm;
+        if (DIGITAL_URL) dl.href = DIGITAL_URL;
+        dl.addEventListener("click", function (e) {
+          if (DIGITAL_URL) return;
+          e.preventDefault();
+          ts.textContent = "APS Digital Labs link coming soon.";
+          ts.classList.add("show");
+          clearTimeout(tm);
+          tm = setTimeout(function () {
+            ts.classList.remove("show");
+          }, 2600);
+        });
+        document
+          .querySelector(".seg a.on")
+          .addEventListener("click", function (e) {
+            e.preventDefault();
+            scrollTo({ top: 0 });
+          });
+        var root = document.documentElement;
+        $("theme").onclick = function () {
+          var d = root.dataset.theme
+            ? root.dataset.theme === "dark"
+            : matchMedia("(prefers-color-scheme:dark)").matches;
+          root.dataset.theme = d ? "light" : "dark";
+        };
+        /* contact */
+        var f = $("cf"),
+          wa = $("wa"),
+          em = $("em");
+        function up() {
+          var n = $("cn").value.trim() || "a visitor",
+            e = $("ce").value.trim(),
+            m = $("cm").value.trim(),
+            t =
+              "Hi APS Research & Analytics Lab, I am " +
+              n +
+              (e ? " (" + e + ")" : "") +
+              ". " +
+              m;
+          wa.href = "https://wa.me/919696678829?text=" + encodeURIComponent(t);
+          em.href =
+            "mailto:connect@adhirajpratapsingh.in?subject=" +
+            encodeURIComponent("Project enquiry from " + n) +
+            "&body=" +
+            encodeURIComponent(t);
+        }
+        f.addEventListener("input", up);
+        f.addEventListener("submit", function (x) {
+          x.preventDefault();
+        });
+        up();
+        /* hero chart */
+        var data = [58, 63, 66, 72, 78, 83, 89],
+          stg = [
+            "Raw",
+            "Clean",
+            "Explore",
+            "Features",
+            "Model",
+            "Tune",
+            "Final",
+          ],
+          P = [];
+        data.forEach(function (v, i) {
+          P.push([40 + i * 58, 160 - (v - 60) * (100 / 30)]);
+        });
+        var d =
+          "M" +
+          P.map(function (p) {
+            return p[0].toFixed(0) + " " + p[1].toFixed(0);
+          }).join(" L");
+        var ln = $("line"),
+          ar = $("area");
+        ln.setAttribute("d", d);
+        ar.setAttribute(
+          "d",
+          d + " L" + P[P.length - 1][0] + " 200 L" + P[0][0] + " 200Z",
+        );
+        var xl = "";
+        P.forEach(function (p, i) {
+          xl += '<text x="' + (p[0] - 14) + '" y="218">' + stg[i] + "</text>";
+        });
+        $("xl").innerHTML = xl;
+        var L = ln.getTotalLength();
+        ln.style.strokeDasharray = L;
+        ln.style.strokeDashoffset = L;
+        setTimeout(function () {
+          ln.style.strokeDashoffset = 0;
+          ar.classList.add("on");
+        }, 300);
+        /* results */
+        var M = [
+          ["Manual effort", 85, 25, "%"],
+          ["Data errors", 22, 3, "%"],
+          ["Model accuracy", 61, 89, "%"],
+          ["Decision speed score", 30, 80, "/100"],
+        ];
+        var bars = $("bars");
+        bars.innerHTML =
+          "<b>Key metrics</b>" +
+          M.map(function (m, i) {
+            return (
+              '<div class="m"><div class="t"><span>' +
+              m[0] +
+              '</span><strong id="v' +
+              i +
+              '"></strong></div><div class="tr"><div class="fl" id="f' +
+              i +
+              '"></div></div></div>'
+            );
+          }).join("");
+        var T = { before: [60, 25, 15], after: [20, 50, 30] },
+          names = ["Cleaning data", "Analysis", "Reporting"],
+          cols = ["var(--bad)", "var(--acc)", "var(--acc2)"];
+        $("leg").innerHTML = names
+          .map(function (n, i) {
+            return (
+              '<li><i style="background:' +
+              cols[i] +
+              '"></i><span>' +
+              n +
+              '</span><strong id="p' +
+              i +
+              '" style="margin-left:auto"></strong></li>'
+            );
+          })
+          .join("");
+        function show(s) {
+          var a = s === "after";
+          bars.classList.toggle("after", a);
+          M.forEach(function (m, i) {
+            var v = a ? m[2] : m[1];
+            $("f" + i).style.width = v + "%";
+            $("v" + i).textContent = v + m[3];
+          });
+          var c = 0;
+          T[s].forEach(function (v, i) {
+            var e = $("d" + i);
+            e.style.strokeDasharray = v + " " + (100 - v);
+            e.style.strokeDashoffset = 25 - c;
+            c += v;
+            $("p" + i).textContent = v + "%";
+          });
+          document.querySelectorAll("#tabs button").forEach(function (b) {
+            b.setAttribute("aria-pressed", b.dataset.s === s);
+          });
+        }
+        $("tabs").addEventListener("click", function (e) {
+          if (e.target.dataset.s) show(e.target.dataset.s);
+        });
+        show("before");
+        /* pricing */
+        var PL = [
+          {
+            n: "Starter",
+            g: "Quick analysis",
+            I: "₹5,999",
+            U: "$299",
+            t: "5 to 7 days",
+            f: [
+              "One dataset cleaned and analysed",
+              "Summary report with charts",
+              "1 round of revisions",
+            ],
+          },
+          {
+            n: "Standard",
+            g: "Dashboard or ML model",
+            I: "₹34,999",
+            U: "$1,800",
+            t: "2 to 3 weeks",
+            hot: 1,
+            f: [
+              "Data cleaning and exploration",
+              "Interactive dashboard or one ML model",
+              "Methodology note and walkthrough call",
+              "2 rounds of revisions",
+            ],
+          },
+          {
+            n: "Pro",
+            g: "End-to-end project",
+            I: "₹89,999",
+            U: "$5,500",
+            t: "About 4 weeks",
+            f: [
+              "Full pipeline: collect to report",
+              "Multiple models or dashboards",
+              "Research-grade report and visuals",
+              "Handover session and 3 revisions",
+            ],
+          },
+          {
+            n: "Ongoing",
+            g: "Hourly or retainer",
+            I: "₹1,200/hr",
+            U: "$55/hr",
+            t: "Flexible",
+            f: [
+              "Pay-as-you-go consulting",
+              "Priority turnaround",
+              "Monthly retainer from ",
+            ],
+          },
+        ];
+        var BM = {
+          INR: {
+            max: 4500,
+            u: "₹",
+            r: [
+              ["India freelance, domestic clients", 500, 2800],
+              ["India freelance, international clients", 1500, 4500],
+              ["APS Lab hourly rate", 1200, 1200, 1],
+            ],
+            n: "Prices exclude GST as applicable. Proposed terms: 50% advance, balance on delivery.",
+          },
+          USD: {
+            max: 300,
+            u: "$",
+            r: [
+              ["US freelance, mid-level", 92, 145],
+              ["US agency, mid-level", 180, 295],
+              ["India-based freelance, international clients", 18, 54],
+              ["APS Lab hourly rate", 55, 55, 1],
+            ],
+            n: "Prices exclude applicable taxes. Proposed terms: 50% advance, balance on delivery.",
+          },
+        };
+        var tz = "",
+          lg = "",
+          cur = "USD";
+        try {
+          tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
+          lg = (navigator.languages || [navigator.language || ""]).join(",");
+        } catch (e) {}
+        if (/^Asia\/(Kolkata|Calcutta)$/.test(tz) || /-IN\b/i.test(lg))
+          cur = "INR";
+        function fmt(u, v) {
+          return u + v.toLocaleString("en-US");
+        }
+        function price(c) {
+          var k = c === "INR" ? "I" : "U",
+            bm = BM[c];
+          $("plans").innerHTML = PL.map(function (p) {
+            var f = p.f.slice();
+            if (p.n === "Ongoing")
+              f[2] += c === "INR" ? "₹44,999/mo" : "$2,200/mo";
+            return (
+              '<div class="card plan' +
+              (p.hot ? " hotc" : "") +
+              '">' +
+              (p.hot ? '<span class="rb">Most popular</span>' : "") +
+              "<b>" +
+              p.n +
+              '</b><div class="tg">' +
+              p.g +
+              '</div><div class="pr">' +
+              p[k] +
+              '</div><div class="tm">' +
+              p.t +
+              "</div><ul>" +
+              f
+                .map(function (x) {
+                  return "<li>" + x + "</li>";
+                })
+                .join("") +
+              '</ul><button class="btn' +
+              (p.hot ? " p" : "") +
+              '" data-p="' +
+              p.n +
+              '" data-v="' +
+              p[k] +
+              '">Choose ' +
+              p.n +
+              "</button></div>"
+            );
+          }).join("");
+          $("bm").innerHTML = bm.r
+            .map(function (r) {
+              var l = (r[1] / bm.max) * 100,
+                w = Math.max(((r[2] - r[1]) / bm.max) * 100, 2.5);
+              return (
+                '<div class="br"><div>' +
+                r[0] +
+                "<small>" +
+                (r[1] === r[2]
+                  ? fmt(bm.u, r[1]) + " per hour"
+                  : fmt(bm.u, r[1]) + " to " + fmt(bm.u, r[2]) + " per hour") +
+                '</small></div><div class="bt"><div class="bf' +
+                (r[3] ? " us" : "") +
+                '" style="left:' +
+                l +
+                "%;width:" +
+                w +
+                '%"></div></div></div>'
+              );
+            })
+            .join("");
+          $("pnote").textContent =
+            "Benchmarked against 2026 freelance and agency rate surveys for data analysts; actual rates vary with experience and scope. " +
+            bm.n;
+          document.querySelectorAll("#cur button").forEach(function (b) {
+            b.setAttribute("aria-pressed", b.dataset.c === c);
+          });
+        }
+        $("cur").addEventListener("click", function (e) {
+          if (e.target.dataset.c) {
+            cur = e.target.dataset.c;
+            price(cur);
+          }
+        });
+        $("plans").addEventListener("click", function (e) {
+          var b = e.target.closest("button[data-p]");
+          if (!b) return;
+          $("cm").value =
+            "I am interested in the " +
+            b.dataset.p +
+            " plan (" +
+            b.dataset.v +
+            "). ";
+          up();
+          $("contact").scrollIntoView({ behavior: "smooth" });
+          $("cm").focus({ preventScroll: true });
+        });
+        price(cur);
+        /* reveal */
+        var els = document.querySelectorAll(".rv,#gantt");
+        if (!("IntersectionObserver" in window)) {
+          els.forEach(function (e) {
+            e.classList.add("in");
+          });
+        } else {
+          var io = new IntersectionObserver(
+            function (en) {
+              en.forEach(function (x) {
+                if (x.isIntersecting) {
+                  x.target.classList.add("in");
+                  io.unobserve(x.target);
+                  if (x.target.id === "results")
+                    setTimeout(function () {
+                      show("after");
+                    }, 900);
+                }
+              });
+            },
+            { threshold: 0.2 },
+          );
+          els.forEach(function (e) {
+            io.observe(e);
+          });
+        }
+      })();
+    </script>
+  </body>
 </html>
